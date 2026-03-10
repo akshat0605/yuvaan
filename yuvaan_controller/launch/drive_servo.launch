@@ -1,0 +1,9 @@
+<launch>
+  <!-- Launch the joy node for joystick input -->
+  <node pkg="joy" type="joy_node" name="joy_node" output="screen">
+    <param name="dev" type="string" value="/dev/input/js0" />
+  </node>
+
+  <!-- Launch the unified drive + servo control node -->
+  <node pkg="yuvaan_controller" type="drive_servo_control.py" name="drive_servo_control" output="screen" />
+</launch>

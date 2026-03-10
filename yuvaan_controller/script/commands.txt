@@ -1,0 +1,26 @@
+ping 192.168.2.101
+ssh jetson@192.168.2.101
+
+roscore
+
+----------------------------------------------------
+
+rosrun yuvaan_controller merged_control.py
+
+rosrun joy joy_node
+rostopic echo /unified_command
+
+rosrun rosserial_python serial_node.py /dev/ttyUSB0 __name:=serial_node_1
+
+------------------------------------------------------
+
+rostopic echo /mani_motor_command
+
+rosrun rosserial_python serial_node.py /dev/ttyUSB1 __name:=serial_node_2
+
+----------------------------------------------------------
+
+python3 yuvaan_ws/src/yuvaan_controller/script/video_stream.py
+
+
+--------------------------------------------------------------
